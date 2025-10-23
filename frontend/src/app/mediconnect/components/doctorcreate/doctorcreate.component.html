@@ -1,0 +1,186 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient text-white text-center py-5" 
+                     style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="fas fa-user-md me-3 fs-1"></i>
+                        <h2 class="card-title mb-0 fw-bold">Doctor Profile</h2>
+                    </div>
+                    <p class="mb-0 mt-3 opacity-75">Update your professional information</p>
+                </div>
+                
+                <div class="card-body p-5 p-lg-6">
+                    <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
+                        <!-- Doctor ID -->
+                        <div class="form-group mb-4">
+                            <label for="doctorId" class="form-label fw-semibold text-dark">Doctor ID <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white border-0 pe-0 shadow-sm">
+                                    <i class="fas fa-id-card text-muted"></i>
+                                </span>
+                                <input id="doctorId" type="text" formControlName="doctorId" 
+                                    class="form-control form-control-lg border-0 shadow-sm" 
+                                    placeholder="Enter Doctor ID"
+                                    [ngClass]="{
+                                        'is-invalid': submitted && doctorForm.controls['doctorId'].invalid
+                                    }" />
+                            </div>
+                            <div *ngIf="submitted && doctorForm.controls['doctorId'].invalid"
+                                class="invalid-feedback d-block mt-2">
+                                Doctor ID is required and must be greater than 0.
+                            </div>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="form-group mb-4">
+                            <label for="fullName" class="form-label fw-semibold text-dark">Full Name <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white border-0 pe-0 shadow-sm">
+                                    <i class="fas fa-user text-muted"></i>
+                                </span>
+                                <input id="fullName" type="text" formControlName="fullName" 
+                                    class="form-control form-control-lg border-0 shadow-sm" 
+                                    placeholder="Enter full name"
+                                    [ngClass]="{
+                                        'is-invalid': submitted && doctorForm.controls['fullName'].invalid
+                                    }" />
+                            </div>
+                            <div *ngIf="submitted && doctorForm.controls['fullName'].invalid"
+                                class="invalid-feedback d-block mt-2">
+                                Full Name is required and must be at least 2 characters.
+                            </div>
+                        </div>
+
+                        <!-- Specialty -->
+                        <div class="form-group mb-4">
+                            <label for="specialty" class="form-label fw-semibold text-dark">Specialty <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white border-0 pe-0 shadow-sm">
+                                    <i class="fas fa-stethoscope text-muted"></i>
+                                </span>
+                                <input id="specialty" type="text" formControlName="specialty" 
+                                    class="form-control form-control-lg border-0 shadow-sm" 
+                                    placeholder="e.g., Cardiology, Neurology"
+                                    [ngClass]="{
+                                        'is-invalid': submitted && doctorForm.controls['specialty'].invalid
+                                    }" />
+                            </div>
+                            <div *ngIf="submitted && doctorForm.controls['specialty'].invalid"
+                                class="invalid-feedback d-block mt-2">
+                                Specialty is required.
+                            </div>
+                        </div>
+
+                        <!-- Contact Number & Email Row -->
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="contactNumber" class="form-label fw-semibold text-dark">Contact Number <span class="text-danger">*</span></label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-white border-0 pe-0 shadow-sm">
+                                            <i class="fas fa-phone text-muted"></i>
+                                        </span>
+                                        <input id="contactNumber" type="text" formControlName="contactNumber" 
+                                            class="form-control form-control-lg border-0 shadow-sm" 
+                                            placeholder="10-digit mobile number"
+                                            [ngClass]="{
+                                                'is-invalid': submitted && doctorForm.controls['contactNumber'].invalid
+                                            }" />
+                                    </div>
+                                    <div *ngIf="submitted && doctorForm.controls['contactNumber'].invalid"
+                                        class="invalid-feedback d-block mt-2">
+                                        Contact Number must be exactly 10 digits.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="email" class="form-label fw-semibold text-dark">Email <span class="text-danger">*</span></label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-white border-0 pe-0 shadow-sm">
+                                            <i class="fas fa-envelope text-muted"></i>
+                                        </span>
+                                        <input id="email" type="email" formControlName="email" 
+                                            class="form-control form-control-lg border-0 shadow-sm" 
+                                            placeholder="your.email@domain.com"
+                                            [ngClass]="{
+                                                'is-invalid': submitted && doctorForm.controls['email'].invalid
+                                            }" />
+                                    </div>
+                                    <div *ngIf="submitted && doctorForm.controls['email'].invalid"
+                                        class="invalid-feedback d-block mt-2">
+                                        Valid Email is required.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Years of Experience -->
+                        <div class="form-group mb-5">
+                            <label for="yearsOfExperience" class="form-label fw-semibold text-dark">Years of Experience <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white border-0 pe-0 shadow-sm">
+                                    <i class="fas fa-calendar-alt text-muted"></i>
+                                </span>
+                                <input id="yearsOfExperience" type="number" formControlName="yearsOfExperience" 
+                                    class="form-control form-control-lg border-0 shadow-sm" 
+                                    placeholder="e.g., 5"
+                                    [ngClass]="{
+                                        'is-invalid': submitted && doctorForm.controls['yearsOfExperience'].invalid
+                                    }" />
+                            </div>
+                            <div *ngIf="submitted && doctorForm.controls['yearsOfExperience'].invalid"
+                                class="invalid-feedback d-block mt-2">
+                                Experience is required and must be greater than 0.
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex flex-column flex-lg-row gap-3 justify-content-between align-items-center pt-4">
+                            <div class="d-flex gap-2">
+                                <a routerLink="/dashboard" class="btn btn-outline-secondary btn-lg fw-semibold px-5 py-3">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                                </a>
+                                <button type="button" class="btn btn-outline-danger btn-lg fw-semibold px-5 py-3" 
+                                        (click)="resetForm()">
+                                    <i class="fas fa-undo me-2"></i>Reset
+                                </button>
+                            </div>
+                            <button type="submit" class="btn btn-success btn-lg fw-semibold px-5 py-3 shadow-lg" 
+                                    [disabled]="doctorForm.invalid">
+                                <i class="fas fa-save me-2"></i>
+                                <span *ngIf="doctorForm.valid; else submitting">Update Profile</span>
+                                <ng-template #submitting>Updating...</ng-template>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Messages -->
+                <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show p-4" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle text-success fs-4 me-3 flex-shrink-0"></i>
+                        <div>{{ successMessage }}</div>
+                    </div>
+                    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+                </div>
+                <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show p-4" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle text-danger fs-4 me-3 flex-shrink-0"></i>
+                        <div>{{ errorMessage }}</div>
+                    </div>
+                    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+                </div>
+                
+                <div class="card-footer bg-light text-center py-4">
+                    <small class="text-muted">
+                        <i class="fas fa-shield-alt me-1"></i>
+                        Your information is secure and protected
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

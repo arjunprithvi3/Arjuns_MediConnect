@@ -1,0 +1,247 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-secondary text-white text-center py-4">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <!-- <i class="fas fa-user-plus me-3 fs-1"></i> -->
+                        <h2 class="card-title mb-0 fw-bold">Create Your Account</h2>
+                    </div>
+                    <!-- <p class="mb-0 mt-3 opacity-75">Join us as a Doctor or Patient</p> -->
+                </div>
+                
+                <div class="card-body p-5 p-lg-6">
+                    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+                        <!-- Role Selection -->
+                        <div class="form-group mb-4">
+                            <label for="role" class="form-label fw-semibold text-dark">Select Role <span class="text-danger">*</span></label>
+                            <select id="role" formControlName="role" (change)="onRoleChange($event)" 
+                                class="form-select form-select-lg" 
+                                [ngClass]="{
+                                    'is-invalid': registrationForm.get('role')?.invalid && registrationForm.get('role')?.touched
+                                }">
+                                <option value="" disabled>Select Role</option>
+                                <option value="DOCTOR"> Doctor</option>
+                                <option value="PATIENT"> Patient</option>
+                            </select>
+                            <div *ngIf="registrationForm.get('role')?.invalid && registrationForm.get('role')?.touched"
+                                class="invalid-feedback d-block">
+                                Role is required.
+                            </div>
+                        </div>
+
+                        <!-- Username Field -->
+                        <div class="form-group mb-4">
+                            <label for="username" class="form-label fw-semibold text-dark">Username <span class="text-danger">*</span></label>
+                            <input id="username" type="text" formControlName="username" 
+                                class="form-control form-control-lg" 
+                                placeholder="Enter your username"
+                                [ngClass]="{
+                                    'is-invalid': registrationForm.get('username')?.invalid && registrationForm.get('username')?.touched
+                                }" />
+                            <div *ngIf="registrationForm.get('username')?.invalid && registrationForm.get('username')?.touched"
+                                class="invalid-feedback d-block">
+                                <div *ngIf="registrationForm.get('username')?.errors?.['required']">
+                                    Username is required.
+                                </div>
+                                <div *ngIf="registrationForm.get('username')?.errors?.['pattern']">
+                                    Username cannot contain special characters.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="form-group mb-4">
+                            <label for="password" class="form-label fw-semibold text-dark">Password <span class="text-danger">*</span></label>
+                            <input id="password" type="password" formControlName="password" 
+                                class="form-control form-control-lg" 
+                                placeholder="Create a strong password"
+                                [ngClass]="{
+                                    'is-invalid': registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched
+                                }" />
+                            <div *ngIf="registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched"
+                                class="invalid-feedback d-block">
+                                <div *ngIf="registrationForm.get('password')?.errors?.['required']">
+                                    Password is required.
+                                </div>
+                                <div *ngIf="registrationForm.get('password')?.errors?.['minlength']">
+                                    Password must be at least 8 characters long.
+                                </div>
+                                <div *ngIf="registrationForm.get('password')?.errors?.['pattern']">
+                                    Password must contain at least one capital letter and one number.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Common Fields Row -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label for="fullName" class="form-label fw-semibold text-dark">Full Name <span class="text-danger">*</span></label>
+                                    <input id="fullName" type="text" formControlName="fullName" 
+                                        class="form-control form-control-lg" 
+                                        placeholder="Enter your full name"
+                                        [ngClass]="{
+                                            'is-invalid': registrationForm.get('fullName')?.invalid && registrationForm.get('fullName')?.touched
+                                        }" />
+                                    <div *ngIf="registrationForm.get('fullName')?.invalid && registrationForm.get('fullName')?.touched"
+                                        class="invalid-feedback d-block">
+                                        Full Name is required.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label for="contactNumber" class="form-label fw-semibold text-dark">Contact Number <span class="text-danger">*</span></label>
+                                    <input id="contactNumber" type="text" formControlName="contactNumber" 
+                                        class="form-control form-control-lg" 
+                                        placeholder="e.g., 1234567890"
+                                        [ngClass]="{
+                                            'is-invalid': registrationForm.get('contactNumber')?.invalid && registrationForm.get('contactNumber')?.touched
+                                        }" />
+                                    <div *ngIf="registrationForm.get('contactNumber')?.invalid && registrationForm.get('contactNumber')?.touched"
+                                        class="invalid-feedback d-block">
+                                        <div *ngIf="registrationForm.get('contactNumber')?.errors?.['required']">
+                                            Contact Number is required.
+                                        </div>
+                                        <div *ngIf="registrationForm.get('contactNumber')?.errors?.['pattern']">
+                                            Enter a valid phone number (e.g., 1234567890).
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="form-group mb-4">
+                            <label for="email" class="form-label fw-semibold text-dark">Email Address <span class="text-danger">*</span></label>
+                            <input id="email" type="email" formControlName="email" 
+                                class="form-control form-control-lg" 
+                                placeholder="your.email@example.com"
+                                [ngClass]="{
+                                    'is-invalid': registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched
+                                }" />
+                            <div *ngIf="registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched"
+                                class="invalid-feedback d-block">
+                                <div *ngIf="registrationForm.get('email')?.errors?.['required']">
+                                    Email is required.
+                                </div>
+                                <div *ngIf="registrationForm.get('email')?.errors?.['email']">
+                                    Enter a valid email address.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Doctor-Specific Fields -->
+                        <div *ngIf="selectedRole === 'DOCTOR'" class="role-specific rounded-3 p-4 mb-4 border">
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="specialty" class="form-label fw-semibold text-dark">Specialty <span class="text-danger">*</span></label>
+                                        <input id="specialty" type="text" formControlName="specialty" 
+                                            class="form-control form-control-lg" 
+                                            placeholder="e.g., Cardiology, Neurology"
+                                            [ngClass]="{
+                                                'is-invalid': registrationForm.get('specialty')?.invalid && registrationForm.get('specialty')?.touched
+                                            }" />
+                                        <div *ngIf="registrationForm.get('specialty')?.invalid && registrationForm.get('specialty')?.touched"
+                                            class="invalid-feedback d-block">
+                                            Specialty is required.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="yearsOfExperience" class="form-label fw-semibold text-dark">Years of Experience <span class="text-danger">*</span></label>
+                                        <input id="yearsOfExperience" type="number" formControlName="yearsOfExperience" 
+                                            class="form-control form-control-lg" 
+                                            placeholder="e.g., 5"
+                                            [ngClass]="{
+                                                'is-invalid': registrationForm.get('yearsOfExperience')?.invalid && registrationForm.get('yearsOfExperience')?.touched
+                                            }" />
+                                        <div *ngIf="registrationForm.get('yearsOfExperience')?.invalid && registrationForm.get('yearsOfExperience')?.touched"
+                                            class="invalid-feedback d-block">
+                                            Years of Experience is required and must be a number.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Patient-Specific Fields -->
+                        <div *ngIf="selectedRole === 'PATIENT'" class="role-specific rounded-3 p-4 mb-4 border">
+                           
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="dateOfBirth" class="form-label fw-semibold text-dark">Date of Birth <span class="text-danger">*</span></label>
+                                        <input id="dateOfBirth" type="date" formControlName="dateOfBirth" 
+                                            class="form-control form-control-lg" 
+                                            [ngClass]="{
+                                                'is-invalid': registrationForm.get('dateOfBirth')?.invalid && registrationForm.get('dateOfBirth')?.touched
+                                            }" />
+                                        <div *ngIf="registrationForm.get('dateOfBirth')?.invalid && registrationForm.get('dateOfBirth')?.touched"
+                                            class="invalid-feedback d-block">
+                                            Date of Birth is required.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="address" class="form-label fw-semibold text-dark">Address <span class="text-danger">*</span></label>
+                                        <input id="address" type="text" formControlName="address" 
+                                            class="form-control form-control-lg" 
+                                            placeholder="Enter your full address"
+                                            [ngClass]="{
+                                                'is-invalid': registrationForm.get('address')?.invalid && registrationForm.get('address')?.touched
+                                            }" />
+                                        <div *ngIf="registrationForm.get('address')?.invalid && registrationForm.get('address')?.touched"
+                                            class="invalid-feedback d-block">
+                                            Address is required.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2 mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg fw-semibold py-3" 
+                                [disabled]="registrationForm.invalid">
+                                <i class="fas fa-user-plus me-2"></i>
+                                <span *ngIf="registrationForm.valid; else loadingText">Create Account</span>
+                                <ng-template #loadingText>
+                                    <span class="" role="status"></span>
+                                    Create Account
+                                </ng-template>
+                            </button>
+                        </div>
+
+                        <!-- Login Link -->
+                        <div class="text-center">
+                            <p class="text-muted mb-0">Already have an account?</p>
+                            <a routerLink="/login" class="btn btn-link btn-lg fw-semibold p-0">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign in here
+                            </a>
+                        </div>
+
+                        <!-- Success/Error Messages -->
+                        <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show mt-4" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            {{ successMessage }}
+                            <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+                        </div>
+                        <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show mt-4" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            {{ errorMessage }}
+                            <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+                        </div>
+                    </form>
+                </div>
+                
+               
+            </div>
+        </div>
+    </div>
+</div>
